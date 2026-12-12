@@ -9,7 +9,7 @@ namespace BookRentalSystem.Business.DTOs
     {
         [Required(ErrorMessage = "Title is required")]
         [MaxLength(200)]
-        public required string Title { get; init; }
+        public string? Title { get; init; }
         [Required(ErrorMessage = "Author is required")]
         [MaxLength(100)]
         public required string Author { get; init; }

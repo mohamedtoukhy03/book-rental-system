@@ -15,17 +15,21 @@ namespace BookRentalSystem.Presentation.Controllers.User
     public class UserRentalRequestController(IRentalRequestService rentalRequestService) : ControllerBase
     {
         [HttpPost]
+        // Create a rental request for the logged in user
         public async Task<ActionResult<RentalRequestResponseDto>> RequestRental([FromBody] CreateRentalRequestDto createRentalRequestDto)
         {
+            // Get user credentials from the token
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
             var result = await rentalRequestService.CreateRequestAsync(userId, createRentalRequestDto);
             return StatusCode(StatusCodes.Status201Created, result);
         }
 
         [HttpGet("my")]
+        // Get the rental request of the logged in user 
         public async Task<ActionResult<IEnumerable<RentalRequestResponseDto>>> GetMyRentalRequests()
         {
-            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            // Get user credentials from the token 
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier); // sub is mapped to NameIdentifier
             var requests = await rentalRequestService.GetUserRequestsAsync(userId);
             return Ok(requests);
         }

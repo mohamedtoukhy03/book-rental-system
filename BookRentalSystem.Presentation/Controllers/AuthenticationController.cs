@@ -8,6 +8,7 @@ namespace BookRentalSystem.Presentation.Controllers
 {
     [ApiController]
     [Route("api/auth")] 
+    // Login, Register a user and Regiser an admin
     public class AuthenticationController(IAuthenticationService authenticationService) : ControllerBase
     {
         [HttpPost("register")]
